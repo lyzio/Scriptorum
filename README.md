@@ -21,7 +21,7 @@ Installers are on the [releases page](https://github.com/lyzio/Scriptorum/releas
 | Platform | Download | Notes |
 |---|---|---|
 | Linux | `Scriptorum-<version>-linux-x86_64.AppImage` | Runs on mainstream distributions (glibc 2.35 or newer) without installing |
-| macOS 12 or newer | `Scriptorum-<version>-macos-arm64.dmg` (Apple Silicon), `…-macos-x86_64.dmg` (Intel) | Unsigned: the first start asks for confirmation, see the install notes |
+| macOS 12 or newer | `Scriptorum-<version>-macos-arm64.dmg` (Apple silicon, M1 or later; Intel Macs are not supported) | Unsigned: the first start asks for confirmation, see the install notes |
 | Windows 10 or 11, 64-bit | `Scriptorum-<version>-windows-x64-setup.exe` | Tested with 0.6.9 and works; 0.7 not yet tried on Windows. Please report anything that does not work as an [issue](https://github.com/lyzio/Scriptorum/issues) |
 
 Each download holds everything Scriptorum needs and works without an internet connection. The installers are not signed with paid Apple or Microsoft certificates; the install notes beside each download explain the first-start warning.
@@ -31,7 +31,7 @@ Each download holds everything Scriptorum needs and works without an internet co
 Python 3.11 to 3.13 (not 3.14 or newer) on Linux, macOS 12 or newer, or Windows 10 or newer.
 
 ```
-pip install "PySide6==6.8.3" "typst==0.15.0" "spylls==0.1.7" "cryptography==48.0.1" "keyring==25.7.0" "pypdf==7.2.0" "truststore==0.10.4" pytest
+pip install "PySide6==6.8.3" "typst==0.15.0" "spylls==0.1.7" "cryptography==50.0.0" "keyring==25.7.0" "pypdf==7.2.0" "truststore==0.10.4" pytest
 ```
 ```
 python -m scriptorum
@@ -52,7 +52,7 @@ Please open an [issue](https://github.com/lyzio/Scriptorum/issues) with what you
 | Qt WebEngine (Chromium) | Hosts the interface, which is written in TypeScript | LGPL 3 and Chromium's licences |
 | Typst 0.15.0 | Typesetting | Apache 2.0 |
 | spylls 0.1.7 with Hunspell dictionaries | Spell check in Swedish and English | MPL 2.0; LGPL 3 (Swedish), MIT and BSD (English) |
-| cryptography 48.0.1 | Checks the signatures on updates | Apache 2.0 or BSD |
+| cryptography 50.0.0 | Checks the signatures on updates | Apache 2.0 or BSD |
 | pypdf 7.2.0 | Checks the exported PDF's fonts and puts booklets together | BSD |
 | truststore 0.10.4 | Lets the update check use the computer's certificates | MIT |
 | Cytoscape.js 3.34.0 | The relationship chart | MIT |

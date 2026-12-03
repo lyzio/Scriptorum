@@ -5,14 +5,14 @@ This kit turns a finished Scriptorum build (for example `M6-0.6.5.zip`, unpacked
 | Platform | Result | Built on |
 |---|---|---|
 | Linux | `Scriptorum-<version>-linux-x86_64.AppImage` | Linux (Ubuntu 22.04 recommended) |
-| macOS | `Scriptorum-<version>-macos-arm64.dmg` (and `-x86_64.dmg` for Intel Macs) | a Mac with macOS 12 or newer |
+| macOS | `Scriptorum-<version>-macos-arm64.dmg` | a Mac with Apple silicon and macOS 12 or newer |
 | Windows | `Scriptorum-<version>-windows-x64-setup.exe` | Windows 10 or 11, 64-bit |
 
 Each download holds everything F10 lists: the Python runtime, PySide6 with Qt WebEngine, Typst, the bundled fonts, the spelling dictionaries, all bundled modules (Vaesen game system and theme included), the example adventure and the licence texts. It runs without installing anything else and without internet. Builds are unsigned (D6); the install notes explain the first-launch warning.
 
 From kit 1.0.2 the kit lives in the app's repository, in `packaging/` (decided 13 November 2026), so a tag builds the app and its installers from the same commit, and the scripts that build each installer are part of its source, as the GPL asks. It is also copied into the source archive that every build writes (see docs/RELEASE.md).
 
-**On GitHub.** Pushing a tag `v<version>` on main builds every installer on GitHub's machines (`.github/workflows/installers.yml`): the AppImage on Ubuntu 22.04, the .dmg for Apple Silicon (macos-15) and for Intel Macs (macos-15-intel), and the Windows setup program, and attaches them to the release. Actions ▸ Installers ▸ Run workflow builds test installers from any branch or tag, as downloads of the run; tick "attach" to add them to an existing tag's release.
+**On GitHub.** Pushing a tag `v<version>` on main builds every installer on GitHub's machines (`.github/workflows/installers.yml`): the AppImage on Ubuntu 22.04, the .dmg for Apple Silicon (macos-15), and the Windows setup program, and attaches them to the release. Actions ▸ Installers ▸ Run workflow builds test installers from any branch or tag, as downloads of the run; tick "attach" to add them to an existing tag's release.
 
 ## Quick start
 

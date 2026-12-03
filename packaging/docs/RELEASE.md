@@ -20,13 +20,11 @@ M6 is accepted one platform at a time (design document section 10): each install
 | Automated tests pass on that platform (from source or `--tests`) | ☐ | ☐ | ☐ |
 | m1-basic sample PDF has the reference checksum (T-BUILD-03) | ☐ | ☐ | ☐ |
 
-The macOS Intel .dmg (`…-macos-x86_64.dmg`) is tested the same way on an Intel Mac, if Intel Macs are to be supported.
-
 ## Publishing
 
-Each release on GitHub carries seven files of its own (F10, decided 18 November 2026, issue #25):
+Each release on GitHub carries six files of its own (F10, decided 18 November 2026, issue #25):
 
-- the installers: `…-linux-x86_64.AppImage`, `…-macos-arm64.dmg`, `…-macos-x86_64.dmg`, `…-windows-x64-setup.exe`
+- the installers: `…-linux-x86_64.AppImage`, `…-macos-arm64.dmg`, `…-windows-x64-setup.exe`
 - `SHA256SUMS.txt`, one line per installer, written and kept complete by the installers job
 - `scriptorum-<version>-update.zip` and `scriptorum-update.json`, from the release job (F21, F22)
 

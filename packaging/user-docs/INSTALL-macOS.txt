@@ -2,9 +2,8 @@ Scriptorum for macOS
 ====================
 
 What you need
-  macOS 12 (Monterey) or newer. Use the download for your Mac:
-    ...-macos-arm64.dmg    Macs with Apple silicon (M1 and later)
-    ...-macos-x86_64.dmg   Macs with an Intel processor
+  A Mac with Apple silicon (M1 or later) and macOS 12 (Monterey) or newer.
+  The download is ...-macos-arm64.dmg. Intel Macs are not supported.
   Nothing else: Python, Qt and Typst are inside the app, and Scriptorum needs
   no internet connection.
 

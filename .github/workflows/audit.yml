@@ -38,19 +38,11 @@ jobs:
           python -c "import tomllib; print('\n'.join(tomllib.load(open('pyproject.toml', 'rb'))['project']['dependencies']))"
           > pinned-requirements.txt
 
-      # Known and checked (18 November 2026): three advisories for
-      # cryptography 48.0.1, which stays pinned because it is the newest
-      # version with builds for Intel Macs on macOS 12 (D2, section 7). None
-      # touches what Scriptorum uses (Ed25519 signatures, F22):
-      #   GHSA-m2h6-j472-rp4c  X.509 name constraints with wildcards
-      #   GHSA-jwv3-5hgf-82ww  X.509 chain building with duplicate certificates
-      #   GHSA-g6cj-pr64-35w5  PKCS#7 decryption
-      # Any other finding fails the run.
+      # No advisory is ignored (0.8.2, section 10): any finding fails the run.
       - name: pip-audit
         run: |
           python -m pip install "pip-audit==2.10.1"
-          python -m pip_audit --requirement pinned-requirements.txt --strict --progress-spinner off \
-            --ignore-vuln GHSA-m2h6-j472-rp4c --ignore-vuln GHSA-jwv3-5hgf-82ww --ignore-vuln GHSA-g6cj-pr64-35w5
+          python -m pip_audit --requirement pinned-requirements.txt --strict --progress-spinner off
 
   npm:
     name: Interface packages (npm audit)

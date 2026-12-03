@@ -4,7 +4,7 @@
 # Pushing a tag v<version> on main builds every installer at the same time on
 # GitHub's free standard machines, with the packaging kit in packaging/:
 #   Linux    AppImage        on Ubuntu 22.04 (so it also runs on older systems)
-#   macOS    .dmg            on macos-15 (Apple Silicon) and macos-15-intel (Intel)
+#   macOS    .dmg            on macos-15 (Apple Silicon only; D2, 0.8.2)
 #   Windows  setup program   on Windows Server 2022
 # Each runs the kit's seven steps, smoke test included, and the installers are
 # attached to the release v<version> with one SHA256SUMS.txt for all of them,
@@ -41,7 +41,6 @@ jobs:
         include:
           - { name: linux-x86_64, os: ubuntu-22.04 }
           - { name: macos-arm64, os: macos-15 }
-          - { name: macos-x86_64, os: macos-15-intel }
           - { name: windows-x64, os: windows-2022 }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90

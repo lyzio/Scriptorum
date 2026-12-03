@@ -35,13 +35,14 @@ def app_pins() -> dict:
 
 @pytest.mark.integration
 def test_T_REL_09_installers_workflow():
-    """T-REL-09: built for a tag and from Run workflow, on Ubuntu 22.04, both
-    Macs and Windows, with Python 3.13; --release only for a tag; results kept
+    """T-REL-09: built for a tag and from Run workflow, on Ubuntu 22.04, an Apple
+    silicon Mac (D2, 0.8.2: no Intel Macs) and Windows, with Python 3.13; --release only for a tag; results kept
     as downloads; attached only for a tag (or when asked), once the release
     exists; never a pre-release; write access only where it attaches."""
     text = WORKFLOW.read_text("utf-8")
     assert 'tags: ["v*"]' in text and "workflow_dispatch:" in text
-    for machine in ("ubuntu-22.04", "macos-15 }", "macos-15-intel", "windows-2022"):
+    assert "macos-15-intel" not in text and "x86_64 }" not in text.split("macos-arm64", 1)[1]
+    for machine in ("ubuntu-22.04", "macos-15 }", "windows-2022"):
         assert machine in text, machine
     assert 'python-version: "3.13"' in text
     assert "python kit/packaging/build.py app --out out $flags" in text

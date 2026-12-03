@@ -2,6 +2,14 @@
 
 What each version of Scriptorum brings, newest first. The section of a version is also the description of its [GitHub release](https://github.com/lyzio/Scriptorum/releases).
 
+## 0.8.2
+
+A small safety release. **Install it with a new installer**: the library that checks update signatures changed, so it cannot be installed from inside the app. The Windows installer was tested with 0.6.9; this version has not been tried on Windows yet.
+
+- **Intel Macs are no longer supported.** On macOS, Scriptorum needs a Mac with Apple silicon (M1 or later). There are three installers: Linux, macOS and Windows.
+- **A newer signature library** (cryptography 50.0.0), without the known security problems of the old one. Update files and the signing key are unchanged.
+- **Safer editor code.** The name of an inline element is escaped like all other text. You will see no difference.
+
 ## 0.8.1
 
 A bug-fix release. **Install it with a new installer**: it brings two new libraries, so it cannot be installed from inside the app. The Windows installer was tested with 0.6.9; this version has not been tried on Windows yet.

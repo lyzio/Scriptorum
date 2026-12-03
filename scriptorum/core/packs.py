@@ -60,7 +60,7 @@ LICENCE_NAMES = re.compile(r"^(licen[cs]e|copying|ofl|notice)([-_.].*)?$", re.IG
 RUNTIME_KEYS = ("python", "pyside6", "typst", "cryptography", "spylls", "pypdf", "truststore")
 # The pinned versions (D4, TechStack) a release is made for. The release
 # script writes them into every pack and update file.
-PINNED = {"python": "3.13", "pyside6": "6.8.3", "typst": "0.15.0", "cryptography": "48.0.1", "spylls": "0.1.7",
+PINNED = {"python": "3.13", "pyside6": "6.8.3", "typst": "0.15.0", "cryptography": "50.0.0", "spylls": "0.1.7",
           "pypdf": "7.2.0", "truststore": "0.10.4"}
 
 

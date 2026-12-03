@@ -1,6 +1,6 @@
 # Building the macOS .dmg
 
-Result: `dist/Scriptorum-<version>-macos-arm64.dmg` on a Mac with Apple silicon, or `…-macos-x86_64.dmg` for Intel Macs. Each runs on macOS 12 (Monterey) or newer (D2).
+Result: `dist/Scriptorum-<version>-macos-arm64.dmg`, which runs on Macs with Apple silicon and macOS 12 (Monterey) or newer (D2).
 
 ## 1. The build computer
 
@@ -23,17 +23,7 @@ python3.13 build.py --check
 
 ## 2. Which processor
 
-| Build on | Gives | For |
-|---|---|---|
-| Mac with Apple silicon | `…-macos-arm64.dmg` | Macs with M1 and later |
-| Intel Mac | `…-macos-x86_64.dmg` | Intel Macs |
-| Mac with Apple silicon, under Rosetta | `…-macos-x86_64.dmg` | Intel Macs |
-
-Qt is universal, but Typst's package comes in one version per processor, so each processor gets its own .dmg. To make the Intel one on an Apple silicon Mac, install Rosetta once (`softwareupdate --install-rosetta`) and run the build through it; the universal2 python.org Python runs as Intel then, and the kit keeps that build's files apart:
-
-```
-arch -x86_64 /usr/local/bin/python3.13 build.py ~/Downloads/M6-0.6.5
-```
+Build on a Mac with Apple silicon (M1 or later). Intel Macs are not supported from 0.8.2 (D2): no Intel .dmg is built.
 
 ## 3. Build
 

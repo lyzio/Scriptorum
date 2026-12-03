@@ -1,33 +1,28 @@
-# Scriptorum 0.8.1 — Test Report
+# Scriptorum 0.8.2 — Test Report
 
 | | |
 |---|---|
-| Version | 0.8.1, on `build/0.8.1` |
+| Version | 0.8.2, on `build/0.8.2` |
 | Platform | Linux (x86-64), headless, in the build session; GitHub Actions for the pushed commit |
-| Pinned versions | PySide6 6.8.3 · typst 0.15.0 · spylls 0.1.7 · cryptography 48.0.1 · keyring 25.7.0 · pypdf 7.2.0 · truststore 0.10.4 |
+| Pinned versions | PySide6 6.8.3 · typst 0.15.0 · spylls 0.1.7 · cryptography 50.0.0 · keyring 25.7.0 · pypdf 7.2.0 · truststore 0.10.4 |
 | Date | 3 December 2026 |
-| Result | **510 passed**, 0 failed, 1 skipped (T-DOC-05, which needs Zensical): GitHub's Tests run 47150399229 for commit e8e1f70 |
+| Result | GitHub's full run: pending |
 
 ## Results
 
 | ID | Result | Notes |
 |---|---|---|
-| Every test of M1 to 0.7.8 | Pass | Full run in the build session; T-UI-34 updated for the two new libraries |
-| T-BUILD-35 | Pass | Also in a packaged Linux app: every kind of PDF was written |
-| T-BUILD-36, 37, T-UI-60, T-REL-16, T-LOOK-16 | Pass | New, `tests/test_0_8.py` |
-| T-REL-17 | Pass on Linux | The packaged app got the update file; macOS and Windows run it in the installers job |
+| Every test of M1 to 0.8.1 | Pending | GitHub's run; the files touching this change passed in the build session |
+| T-UI-61 | Pass | New, `tests/test_0_8_2.py`: the name of an inline element is escaped |
+| T-REL-18 | Pass | New: cryptography 50.0.0 everywhere, no ignored advisory |
+| T-REL-09 | Pass | Corrected: no Intel Mac in the installers job |
+| Dependency audit | Pass | pip-audit 2.10.1 on the seven pins, nothing ignored: no known vulnerabilities |
 | T-BUILD-03 | Pass here | m1-basic: `8d2c3db82974b610e7a745d1b21bc6ed2cf4fac4e32d379bb28c7c351f7c8d69`, unchanged |
-| T-USE-01, T-USE-02 | Pass | One friction, below |
-| T-REL-01, T-REL-10 | Pending | Install on a real Mac and export; check for updates |
-| T-REL-02, T-DOC-06, T-EXT-16, T-LOOK-07 | Pending | As in 0.7.8 |
+| T-USE | Not run | Nothing the author sees changes |
+| Installers with cryptography 50.0.0 (T-BUILD-35, T-REL-17) | Pending | Run the Installers workflow on `build/0.8.2` |
+| T-REL-01, T-REL-10 | Pending | Install on a real Mac with Apple silicon |
+| Code-scanning warnings closed | Pending | Check GitHub's Security tab after the merge |
 
 ## Found while building
 
-- Without the second skull, the WH40KRP page band touched the act heading: space added.
-- WH40KRP: the stat head "MANIPULATION" is wider than its box in a column (older than this build, not fixed).
-
-## T-USE finding
-
-- Friction (older, M5): adding a map always goes through a file dialog.
-
-The new test rows are in the project document `claude/Test Plan — added tests, 0.8`.
+Nothing.
