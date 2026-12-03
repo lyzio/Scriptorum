@@ -6,7 +6,7 @@
 | Platform | Linux (x86-64), headless, in the build session; GitHub Actions for the pushed commit |
 | Pinned versions | PySide6 6.8.3 · typst 0.15.0 · spylls 0.1.7 · cryptography 48.0.1 · keyring 25.7.0 · pypdf 7.2.0 · truststore 0.10.4 |
 | Date | 3 December 2026 |
-| Result | GitHub's counts: see below once the run has finished |
+| Result | **510 passed**, 0 failed, 1 skipped (T-DOC-05, which needs Zensical): GitHub's Tests run 47150399229 for commit e8e1f70 |
 
 ## Results
 
