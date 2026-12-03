@@ -494,14 +494,19 @@
   grid(columns: (14pt, 1fr), column-gutter: 8pt, align: (center + horizon, left),
     ornament("hourglass.svg", width: 11pt), frame-par(text(size: 0.95em, body))))
 
-// Act headings under a shield holding a skull over laurels, with a heavy rule.
+// The act heading: the gothic title over its double rule. The skull is in the
+// page band only (0.8, issue #36).
 #let act-heading(body) = {
   set text(font: fonts.display, size: sizes.act, weight: "bold", fill: ink, hyphenate: false)
   set par(justify: false, leading: 0.4em)
-  align(center, ornament("skull.svg", width: 30pt))
+  v(10pt, weak: false) // clear of the shield that hangs from the page band
   align(center, block(width: 100%, above: 0.25em, below: 0.25em, body))
   align(center, box(width: 50%, height: 3.2pt, stroke: (top: 1.6pt + ink, bottom: 0.5pt + bronze)))
 }
+
+// "SCENE 1 · ENCOUNTER" in the label font, so its numbers stay readable
+// (0.8, issue #36).
+#let scene-number(text-body) = text(font: fonts.label, size: 8pt, tracking: 0.12em, fill: quiet, upper(text-body))
 
 #let scene-title(body) = block(width: 100%, stroke: (bottom: 1.6pt + ink), inset: (bottom: 2pt),
   text(font: fonts.head, size: sizes.scene, weight: "medium", fill: ink, hyphenate: false, body))

@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import base64
 import ipaddress
+import ssl
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -37,6 +38,35 @@ class ConnectionsBlocked(urllib.error.URLError):
 
     def __init__(self):
         super().__init__("connections outside the app are blocked")
+
+
+class CertificateFault(urllib.error.URLError):
+    """F21 (0.8, #38): the address was reached, but its certificate could not
+    be checked. ``certificate`` lets the core tell this from "unreachable"."""
+
+    certificate = True
+
+
+def tls_context() -> ssl.SSLContext:
+    """F21, F22 (0.8, #38): certificates are checked against the ones the
+    computer already trusts (Keychain, Windows store, Linux list). Used only
+    by this gate; nothing else in the app changes."""
+    import truststore
+
+    return truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+
+
+def _certificate_checked(call):
+    try:
+        return call()
+    except urllib.error.HTTPError:
+        raise
+    except urllib.error.URLError as exc:
+        if isinstance(exc.reason, ssl.SSLCertVerificationError):
+            raise CertificateFault(exc.reason) from exc
+        raise
+    except ssl.SSLCertVerificationError as exc:
+        raise CertificateFault(exc) from exc
 
 
 def _https(url: str) -> bool:
@@ -76,7 +106,8 @@ def _get(url: str, accept: str, timeout: float, limit: int) -> bytes:
     program. A redirect that ends anywhere but on https is treated as
     unreachable; an answer larger than ``limit`` is refused."""
     request = urllib.request.Request(url, headers={"User-Agent": "Scriptorum", "Accept": accept})
-    with urllib.request.urlopen(request, timeout=timeout) as response:  # noqa: S310 (https checked first)
+    with _certificate_checked(lambda: urllib.request.urlopen(  # noqa: S310 (https checked first)
+            request, timeout=timeout, context=tls_context())) as response:
         if not _https(response.geturl()):
             raise urllib.error.URLError("redirected away from https")
         data = response.read(limit + 1)
@@ -96,7 +127,7 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
 def _extension_request(url: str, method: str, headers: dict, body: Optional[bytes]) -> dict:
     request = urllib.request.Request(url, data=body, method=method,
                                      headers={"User-Agent": "Scriptorum extension", **headers})
-    opener = urllib.request.build_opener(_NoRedirect)
+    opener = urllib.request.build_opener(_NoRedirect, urllib.request.HTTPSHandler(context=tls_context()))
     try:
         with opener.open(request, timeout=TIMEOUTS[EXTENSION]) as response:  # noqa: S310 (address checked)
             status, answer_headers, data = response.status, dict(response.headers), response.read(EXTENSION_LIMIT + 1)

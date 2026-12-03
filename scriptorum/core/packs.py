@@ -57,10 +57,11 @@ LICENCE_NAMES = re.compile(r"^(licen[cs]e|copying|ofl|notice)([-_.].*)?$", re.IG
 # The libraries a pack is made for. A pack runs only where every one of them
 # is the exact version it names (F22.2: Python, Qt and Typst; the signature
 # and spelling libraries ship inside the installers too).
-RUNTIME_KEYS = ("python", "pyside6", "typst", "cryptography", "spylls")
+RUNTIME_KEYS = ("python", "pyside6", "typst", "cryptography", "spylls", "pypdf", "truststore")
 # The pinned versions (D4, TechStack) a release is made for. The release
 # script writes them into every pack and update file.
-PINNED = {"python": "3.13", "pyside6": "6.8.3", "typst": "0.15.0", "cryptography": "48.0.1", "spylls": "0.1.7"}
+PINNED = {"python": "3.13", "pyside6": "6.8.3", "typst": "0.15.0", "cryptography": "48.0.1", "spylls": "0.1.7",
+          "pypdf": "7.2.0", "truststore": "0.10.4"}
 
 
 class PackError(Exception):
@@ -84,11 +85,14 @@ def runtime() -> Dict[str, str]:
             found[key] = str(getattr(__import__(module), attribute))
         except Exception:  # noqa: BLE001 - a missing library simply does not match
             found[key] = ""
-    try:
-        from importlib import metadata
-        found["spylls"] = metadata.version("spylls")
-    except Exception:  # noqa: BLE001
-        found["spylls"] = ""
+    # F22: an installer without these cannot run a version that needs them,
+    # so it is offered a new installer instead of an update pack.
+    for name in ("spylls", "pypdf", "truststore"):
+        try:
+            from importlib import metadata
+            found[name] = metadata.version(name)
+        except Exception:  # noqa: BLE001
+            found[name] = ""
     return found
 
 

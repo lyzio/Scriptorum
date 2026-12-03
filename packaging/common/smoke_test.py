@@ -1,6 +1,6 @@
 """Check a packaged Scriptorum before it is wrapped into an installer (F10).
 
-Three checks, each with its result on one line:
+These checks, each with its result on one line:
   1. contents   the parts F10 lists are inside: the interface, the bundled
                 modules and fonts, the dictionaries, the example adventure,
                 the licence texts, Qt WebEngine and its resources
@@ -9,6 +9,10 @@ Three checks, each with its result on one line:
   3. start      the packaged app starts without a screen, installs its bundled
                 modules into a scratch folder and keeps running for 25 seconds
                 with no Python error
+  4. export     the packaged app writes every kind of PDF of the example
+                adventure (F7.5)
+  5. update     only when SCRIPTORUM_NETWORK_CHECK is set (the installers job):
+                one real request to the update address gets the file (F21)
 
 Only the standard library is used. Run by build.py; can also be run by hand:
   python smoke_test.py <folder made by PyInstaller> <the program inside it>
@@ -153,6 +157,23 @@ def check_start(program: Path) -> tuple:
         return "pass", ""
 
 
+def check_self(program: Path, flag: str) -> str:
+    """Run one of the packaged app's own release checks; empty on success."""
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+        report = Path(tmp) / "report.txt"
+        env = dict(os.environ)
+        env.update({"QT_QPA_PLATFORM": "offscreen", "SCRIPTORUM_NO_UPDATES": "1",
+                    "SCRIPTORUM_HOME": str(Path(tmp) / "home")})
+        flags = getattr(subprocess, "CREATE_NO_WINDOW", 0) if os.name == "nt" else 0
+        try:
+            subprocess.run([str(program), flag, str(report)], env=env, timeout=600, creationflags=flags,
+                           stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        except subprocess.TimeoutExpired:
+            return "it did not finish within 10 minutes"
+        text = report.read_text("utf-8") if report.is_file() else "the app wrote no report"
+        return "" if text == "ok" else text
+
+
 def main(argv: list) -> int:
     if len(argv) != 3:
         print(__doc__)
@@ -173,6 +194,25 @@ def main(argv: list) -> int:
         print(f"[smoke] typst: FAIL, {reason}")
     else:
         print("[smoke] typst: pass (the build helper made a PDF)")
+
+    # An app older than 0.8 has no checks of its own.
+    older = bool(os.environ.get("SCRIPTORUM_NO_RELEASE_CHECKS"))
+    reason = "" if older else check_self(program, "--scriptorum-export-check")
+    if older:
+        print("[smoke] export: skipped (this app version has no export check)")
+    elif reason:
+        failed = True
+        print(f"[smoke] export: FAIL, {reason}")
+    else:
+        print("[smoke] export: pass (every kind of PDF was written)")
+
+    if os.environ.get("SCRIPTORUM_NETWORK_CHECK") and not older:
+        reason = check_self(program, "--scriptorum-update-check")
+        if reason:
+            failed = True
+            print(f"[smoke] update: FAIL, {reason}")
+        else:
+            print("[smoke] update: pass (the update address gave the file)")
 
     if os.environ.get("SCRIPTORUM_SKIP_START_CHECK"):
         print("[smoke] start: skipped (SCRIPTORUM_SKIP_START_CHECK is set)")

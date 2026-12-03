@@ -27,7 +27,7 @@ import time
 import uuid
 from datetime import datetime
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Tuple
 
 from scriptorum import __version__, paths
 from scriptorum.core import fonts, scav, source, world as world_mod
@@ -118,6 +118,8 @@ class Session:
         details = dict(problem.details)
         labels = self.labels() if self.adventure else {}
         element = details.get("element")
+        if details.get("parent"):
+            details["parent"] = labels.get(f"element.{details['parent']}", details["parent"])
         if element:
             details["element"] = labels.get(f"element.{element}", element)
             fld = details.get("field")
@@ -1538,18 +1540,44 @@ class Session:
 
     def element_map(self) -> List[dict]:
         """F12 stage 1: where each element of the last build sits on the
-        pages, tied to its block (chapter and path of indexes). Empty when the
-        build and the text cannot be matched one to one."""
+        pages, tied to its block (chapter and path of indexes). A block that
+        cannot be found on the pages is left out; the others are kept
+        (0.8, issue #40)."""
+        return self.match_pages()[0]
+
+    def match_pages(self) -> Tuple[List[dict], List[Problem]]:
+        """The element map, and one warning for every block that was not found
+        on the pages (F7.2, F12, issue #40)."""
         positions = self.builder.positions()
+        if not positions:
+            return [], []
         kinds = self.kinds()
         inline = source.inline_kinds_of(kinds)
-        expected = []
+        expected, parents = [], {}
         for index, chapter in enumerate(self.adventure.chapters):
             doc = source.parse(self.adventure.chapter_text(chapter), kinds)
+            for block, path in _walk_paths(doc["blocks"], []):
+                parents[(index, tuple(path))] = block
             expected.extend({"chapter": index, **e} for e in _element_order(doc["blocks"], [], kinds, inline))
-        if [p["kind"] for p in positions] != [e["kind"] for e in expected]:
-            return []
-        return [{**e, **{k: p[k] for k in ("page", "x", "y")}} for e, p in zip(expected, positions)]
+        found = _align([e["kind"] for e in expected], [len(e["path"]) for e in expected],
+                       [p["kind"] for p in positions])
+        element_map = [{**e, **{k: positions[found[i]][k] for k in ("page", "x", "y")}}
+                       for i, e in enumerate(expected) if i in found]
+        missing = []
+        for i, e in enumerate(expected):
+            if i in found:
+                continue
+            path = tuple(e["path"])
+            block = parents.get((e["chapter"], path), {})
+            # The nearest element around it, if any.
+            parent = next((parents[(e["chapter"], path[:n])] for n in range(len(path) - 1, 0, -1)
+                           if parents.get((e["chapter"], path[:n]), {}).get("type") == "element"), None)
+            details = {"element": e["kind"]}
+            if parent:
+                details["parent"] = parent["kind"]
+            missing.append(Problem("warning.build.notOnPagesIn" if parent else "warning.build.notOnPages", details,
+                                   self.adventure.chapters[e["chapter"]], block.get("line")))
+        return element_map, missing
 
     def check_fonts(self) -> List[Problem]:
         """F11.4: fonts stored in the adventure are checked again at export."""
@@ -1777,6 +1805,42 @@ def _forget_raw_of_parents(doc: dict) -> bool:
 def _inline_calls(markup: str, inline) -> List[str]:
     return [m.group(0)[1:m.group(0).index("(")] for m in source.INLINE_CALL.finditer(markup or "")
             if m.group(0)[1:m.group(0).index("(")] in inline]
+
+
+def _walk_paths(blocks, path):
+    """Every block with its path of indexes, as _element_order numbers them."""
+    for index, block in enumerate(blocks):
+        here = path + [index]
+        yield block, here
+        body = block.get("body")
+        if block.get("type") == "element" and isinstance(body, dict):
+            yield from _walk_paths(body["blocks"], here)
+
+
+def _align(expected: List[str], depths: List[int], found: List[str]) -> Dict[int, int]:
+    """Pair the elements of the text with the marks on the pages, in order
+    (F12, issue #40): as many as possible; when there is a choice, the
+    outermost blocks are paired first, so a block dropped from inside another
+    is the one left out. Returns {index in expected: index in found}."""
+    rows, cols = len(expected), len(found)
+    score = [[0] * (cols + 1) for _ in range(rows + 1)]
+    weights = [1_000_000 - d for d in depths]
+    for i in range(rows):
+        for j in range(cols):
+            best = max(score[i][j + 1], score[i + 1][j])
+            if expected[i] == found[j]:
+                best = max(best, score[i][j] + weights[i])
+            score[i + 1][j + 1] = best
+    pairs, i, j = {}, rows, cols
+    while i and j:
+        if expected[i - 1] == found[j - 1] and score[i][j] == score[i - 1][j - 1] + weights[i - 1]:
+            pairs[i - 1] = j - 1
+            i, j = i - 1, j - 1
+        elif score[i][j] == score[i][j - 1]:
+            j -= 1
+        else:
+            i -= 1
+    return pairs
 
 
 def _element_order(blocks, path, kinds, inline) -> List[dict]:

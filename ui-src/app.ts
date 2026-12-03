@@ -2789,6 +2789,7 @@ async function onUpdateChecked(r: any): Promise<void> {
     "not-https": t("update.notHttps"),
     current: t("update.current", { current: r.current }),
     unreachable: t("update.unreachable"),
+    certificate: t("update.certificate"),
     invalid: t("update.invalid"),
     unsigned: t("update.unsigned"),
     "no-key": t("update.noKey"),
@@ -2841,6 +2842,7 @@ function onUpdateInstalled(r: any): void {
   const reasons: Record<string, string> = {
     blocked: t("update.blocked"),
     unreachable: t("update.installUnreachable"),
+    certificate: t("update.installCertificate"),
     runtime: t("update.needsInstaller"),
   };
   $("update-install-text").textContent = r?.ok ? t("update.ready") : reasons[r?.reason] ?? t("update.installRefused");

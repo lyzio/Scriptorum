@@ -9,6 +9,19 @@ from pathlib import Path
 from typing import Tuple
 
 from scriptorum.core.build import BuildResult, Problem
+from scriptorum.core.crashlog import write_crash_log
+
+
+def export_failed(session, exc: Exception) -> dict:
+    """F7.5 (0.8): an export that failed for an unexpected reason: no file was
+    written, why, and where the crash log is (F2.11)."""
+    try:
+        log = str(write_crash_log(type(exc), exc, exc.__traceback__))
+    except OSError:
+        log = ""
+    key = "error.export.unexpected" if log else "error.export.unexpectedNoLog"
+    reason = str(exc) or type(exc).__name__
+    return {"ok": False, "error": session.t(key, reason=reason, log=log), "key": "error.export.failed", "log": log or None}
 
 
 class BuildArea:
@@ -27,7 +40,8 @@ class BuildArea:
         try:
             result = session.build("svg", player=player, show_breaks=show_breaks and not player)
             if result.ok and not player:
-                element_map = session.element_map()
+                element_map, missing = session.match_pages()
+                result.warnings.extend(missing)   # F7.2 (0.8, #40)
         except Exception as exc:  # never leave the interface waiting
             result = BuildResult(False, errors=[Problem("error.build.typst", message=str(exc))])
         return result, element_map
@@ -76,3 +90,6 @@ class BuildArea:
             return self.session.export_pdf(Path(path), variant=variant)
         except OSError as exc:
             return {"ok": False, "error": self.session.t("error.export.failed", message=str(exc)), "key": "error.export.failed"}
+        except Exception as exc:  # noqa: BLE001
+            # F7.5 (0.8): an export never fails silently.
+            return export_failed(self.session, exc)

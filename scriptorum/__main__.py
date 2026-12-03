@@ -22,6 +22,14 @@ if __name__ == "__main__":
 
         serve()
         sys.exit(0)
+    if "--scriptorum-export-check" in sys.argv[1:] or "--scriptorum-update-check" in sys.argv[1:]:
+        # F7.5, F21 (0.8): the checks a packaged app passes before release.
+        from scriptorum.boot import helper_path
+
+        helper_path()
+        from scriptorum.core.releasecheck import main
+
+        sys.exit(main(sys.argv[1:]))
     # F22 (M6 part C5): the start-up step runs a newer verified version from
     # the author's own Scriptorum folder, or this installed version.
     from scriptorum.boot import run

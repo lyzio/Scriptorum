@@ -4,7 +4,7 @@
 // sits between rust rules. The head is never split; a long creature may
 // break only between its sections.
 
-#import "_style.typ": accent, quiet, rust, label, small-caps-label, caps-label, blank, curl-frame, fonts, framed-text, spacing, gap, stat-row
+#import "_style.typ": accent, quiet, rust, label, small-caps-label, caps-label, blank, curl-frame, fonts, framed-text, spacing, gap, stat-row, empty-body, in-card
 
 #let render(f, body, labels) = curl-frame(breakable: true, seed: 41, {
   // F8 (M6 part C): spaced like the person card: a small gap after the
@@ -40,5 +40,14 @@
         framed-text(section.body)
       })
     }
+  }
+  // 11.5 (0.8, issue #39): Information written inside the creature's card
+  // prints under the stat block, separated and labelled as on a person card.
+  if body != none and not empty-body(body) {
+    block(above: gap(spacing.medium), below: 0pt,
+      small-caps-label(label(labels, "print.what-they-know"), fill: quiet))
+    in-card.update(true)
+    body
+    in-card.update(false)
   }
 })

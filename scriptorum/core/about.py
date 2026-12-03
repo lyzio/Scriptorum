@@ -92,6 +92,12 @@ def programs() -> List[dict]:
         # F25.18 (0.7.4): keeps extensions' secrets in the computer's own keychain.
         {"id": "keyring", "name": "keyring", "version": _version("keyring"), "what": "keyring",
          "licence": "MIT", "file": "parts/keyring.txt"},
+        # F7.5, F7.6: reads the exported PDF and composes the booklet.
+        {"id": "pypdf", "name": "pypdf", "version": _version("pypdf"), "what": "pypdf",
+         "licence": "BSD-3-Clause", "file": "parts/pypdf.txt"},
+        # F21, F22: the computer's own certificates for the network gate.
+        {"id": "truststore", "name": "truststore", "version": _version("truststore"), "what": "truststore",
+         "licence": "MIT", "file": "parts/truststore.txt"},
         {"id": "cytoscape", "name": "Cytoscape.js", "version": pv["cytoscape"], "what": "cytoscape",
          "licence": "MIT", "file": "parts/cytoscape.txt"},
         {"id": "phosphor", "name": "Phosphor Icons (Light)", "version": pv["phosphor"], "what": "phosphor",
