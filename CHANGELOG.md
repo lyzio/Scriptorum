@@ -2,7 +2,18 @@
 
 What each version of Scriptorum brings, newest first. The section of a version is also the description of its [GitHub release](https://github.com/lyzio/Scriptorum/releases).
 
-## 0.7.8 — in progress (built in steps on build/0.7.0, released once; each step has its own number)
+## 0.8.1
+
+A bug-fix release. **Install it with a new installer**: it brings two new libraries, so it cannot be installed from inside the app. The Windows installer was tested with 0.6.9; this version has not been tried on Windows yet.
+
+- **Export works in the installed app again.** The 0.7.8 installers left out a part that export needs, so no PDF was written.
+- **An export never fails silently.** If one fails unexpectedly, a message says that no file was written, why, and where the crash log is.
+- **The update check works in the installed app** (issue #38). It now trusts the certificates your computer trusts, and a certificate fault has its own message.
+- **Information inside a creature card prints** (issue #39), under the stat block, labelled as on a person card.
+- **One unmatched block no longer switches off Follow and preview clicks** (issue #40). The warnings panel names the block.
+- **WH40KRP** (issue #36): one skull, in the page band, and a readable scene number.
+
+## 0.7.8
 
 ### 0.7.8: four new themes
 

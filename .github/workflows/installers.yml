@@ -86,6 +86,8 @@ jobs:
         shell: bash
         env:
           FOR_RELEASE: ${{ github.event_name == 'push' }}
+          # F21 (0.8, #38): each packaged app makes one real request to the update address.
+          SCRIPTORUM_NETWORK_CHECK: "1"
         run: |
           flags=""
           if [ "$FOR_RELEASE" = "true" ]; then flags="--release"; fi

@@ -62,6 +62,7 @@ NOT_HTTPS = "not-https"     # an address that is not https is never asked
 NEWER = "newer"             # a newer version exists
 CURRENT = "current"         # this is the newest version
 UNREACHABLE = "unreachable" # the address could not be reached
+CERTIFICATE = "certificate" # reached, but its certificate could not be checked (#38)
 INVALID = "invalid"         # the file is not an update file
 UNSIGNED = "unsigned"       # F22: not signed with the project's key; ignored
 NO_KEY = "no-key"           # F22: this copy holds no project key yet
@@ -169,9 +170,9 @@ def check(current: str, url: str = None, opener: Optional[Callable[[str], bytes]
         return {"state": UNREACHABLE}
     try:
         data = opener(url.strip())
-    except (OSError, ValueError):
+    except (OSError, ValueError) as exc:
         # F21.3: said plainly, and nothing else is affected.
-        return {"state": UNREACHABLE}
+        return {"state": CERTIFICATE if getattr(exc, "certificate", False) else UNREACHABLE}
     return read_file(data, current, platform, key, have, url.strip())
 
 
@@ -203,7 +204,7 @@ def install(pack: dict, versions, download: Optional[Callable[[str], bytes]] = N
     try:
         data = download(url.strip())
     except (OSError, ValueError) as exc:
-        raise InstallError("unreachable") from exc
+        raise InstallError("certificate" if getattr(exc, "certificate", False) else "unreachable") from exc
     if len(data) != pack.get("size") or hashlib.sha256(data).hexdigest() != pack.get("sha256"):
         raise InstallError("damaged")
     try:

@@ -468,7 +468,7 @@
       for (key, value) in own {
         if key not in named { named.insert(key, value) }
       }
-      (r.creature)(creature-fields(e.title, named), none, labels)
+      (r.creature)(creature-fields(e.title, named), body, labels)
     } else {
       let shown = t.fields
         .filter(f => f.name != t.at("title_field", default: "name") and not _blank(fields.at(f.name, default: none)))

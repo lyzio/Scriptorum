@@ -1,30 +1,33 @@
-# Scriptorum 0.7.8 — Changes
+# Scriptorum 0.8.1 — Changes
 
-Base: **0.7.7** (on `build/0.7.0`, commit a971dc0). Four general themes and two style hooks, outcome approved on 19 November 2026 (design document F8, approved mockups in 12.11). No issue: the work comes from the project manager's request in the build chat.
+Base: **0.7.8** (`main`, commit 370c1bc). A bug-fix release (design document F7.2, F7.5, F8, 11.5, F12, F21, section 10).
 
-- **Four more general themes**: WHFRP (grim fantasy after the look of the 4th-edition books), The One Ring (brick red, after a homebrew template used as a mood reference only), WH40KRP (grimdark gothic) and Rogue Trader (baroque navy and brass). Each draws every block of the core element kit, so it is offered for Vaesen, Plain and every other game system; each has two handout papers, its own ornaments (the project's drawings) and SIL OFL fonts with their licence files. The unofficial notice is in every description and licence file; no file says Warhammer.
-- **Two style hooks** in `_style.typ`: `page-background`, drawn behind every page (bands, a chapter tab), and `stat-row`, which draws a creature's stats. The defaults draw what the templates drew before, so Vaesen, Plain, Legends and Lattes and Call of Cthulhu print byte-identically (the m1-basic checksum is unchanged).
-- **How to write a theme** describes the hooks and the four themes as examples.
+Fixes #36, #38, #39, #40, and two faults without an issue yet: export wrote no file in the installed app, and an unexpected export failure was silent.
 
 ## Added
 
 | File | Why |
 |---|---|
-| `scriptorum/bundled/scriptorum.whfrp/`, `scriptorum.the-one-ring/`, `scriptorum.wh40krp/`, `scriptorum.rogue-trader/` | The four themes: manifest, licence, page setup, papers, labels, templates, ornaments, fonts, the vendored chart packages |
-| `tools/make_more_themes.py` | Writes the four themes from the Vaesen templates, as `make_general_themes.py` does for the earlier ones |
-| `tests/test_0_7_8.py` | T-LOOK-15 |
+| `scriptorum/core/releasecheck.py` | The export check and update check a packaged app passes before release |
+| `scriptorum/licences/parts/pypdf.txt`, `truststore.txt` | Licence texts of the two libraries |
+| `tests/test_0_8.py` | T-BUILD-35 to 37, T-UI-60, T-REL-16, 17, T-LOOK-16 |
 
 ## Changed
 
 | File | Why |
 |---|---|
-| `scriptorum/__init__.py`, `pyproject.toml`, `ui-src/package.json` | Version 0.7.8 |
-| `scriptorum/bundled/scriptorum.<theme>/templates/_page.typ` (four earlier themes) | Draws the theme's `page-background` behind every page, as decoration |
-| `scriptorum/bundled/scriptorum.<theme>/templates/creature.typ` (four earlier themes) | The stats are drawn by `stat-row` |
-| `scriptorum/bundled/scriptorum.<theme>/templates/_style.typ` (four earlier themes) | The default `page-background` (none) and `stat-row` (the earlier look) |
-| `tools/guides/how-to-write-a-theme.md`, `scriptorum/bundled/scriptorum.en/strings/guide-theme.json` | The new section Bands, chapter tabs and stat blocks; eight bundled themes; the four themes as examples |
-| `tests/test_modules.py`, `tests/test_step2.py`, `tests/test_step7.py` | The four themes in the lists of bundled modules and themes (T-MOD-01, T-LOOK-13, T-LOOK-14) |
-| `tests/test_m4.py` | T-LOOK-09's offered themes include the four (corrected for 0.7.8) |
+| `scriptorum/__init__.py`, `pyproject.toml`, `ui-src/package.json` | Version 0.8.1; pypdf 7.2.0 and truststore 0.10.4 are pinned dependencies |
+| `scriptorum/__main__.py` | The two release-check flags |
+| `scriptorum/api/build.py` | An export never fails silently; preview warnings for blocks not found on the pages (#40) |
+| `scriptorum/api/net.py`, `scriptorum/core/updates.py`, `ui-src/app.ts`, `scriptorum/ui/dist/app.js` | Operating system certificates; own message for a certificate fault (#38) |
+| `scriptorum/core/session.py` | Page matching that skips a block it cannot find (#40) |
+| `scriptorum/core/packs.py` | pypdf and truststore are part of the runtime, so older installers are asked to install anew |
+| `scriptorum/core/about.py`, `scriptorum.en` strings (about, error, update, warning) | About rows and the new messages |
+| `scriptorum.core/typst/elements.typ`, every theme's `templates/creature.typ` | Information in a creature card prints (#39) |
+| `scriptorum.wh40krp/templates/_style.typ` | One skull, readable scene line, space below the band (#36) |
+| `packaging/common/scriptorum.spec`, `smoke_test.py`, `packaging/build.py` | pypdf and truststore ship in the app; export and update checks |
+| `.github/workflows/installers.yml` | The installers job makes the real update request |
+| `tests/test_m6b.py` | About window lists the two new libraries (design section 7) |
 | `README.md`, `CHANGELOG.md`, `TEST-REPORT.md`, `CHANGES.md` | This build |
 
 ## Deleted

@@ -1,6 +1,6 @@
 [project]
 name = "scriptorum"
-version = "0.7.8"
+version = "0.8.1"
 description = "A text processor for game masters writing their own adventures, with pixel-perfect PDF output."
 readme = "README.md"
 license = "GPL-3.0-or-later"
@@ -18,10 +18,16 @@ dependencies = [
     "cryptography==48.0.1",
     # F25.18 (0.7.4): extensions' secrets in the computer's own keychain (MIT).
     "keyring==25.7.0",
+    # F7.5, F7.6: preflight reads the exported PDF and the booklet is composed
+    # with it, so it ships inside the app (BSD-3-Clause).
+    "pypdf==7.2.0",
+    # F21, F22: the network gate checks certificates against the operating
+    # system's own (MIT).
+    "truststore==0.10.4",
 ]
 
 [project.optional-dependencies]
-test = ["pytest>=8", "pypdf>=5"]
+test = ["pytest>=8"]
 
 [project.scripts]
 scriptorum = "scriptorum.boot:run"  # F22: the start-up step comes first

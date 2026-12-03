@@ -319,7 +319,7 @@ def make_tools(work: Path, with_tests: bool) -> Path:
     wanted = [f"{n}=={v}" for n, v in PINS.items()]
     wanted += [f"{n}=={v}" for n, v in CONFIG["build_tools"].items()]
     if with_tests:
-        wanted += ["pytest>=8", "pypdf>=5"]
+        wanted += ["pytest>=8"]
     marker = venv / "scriptorum-kit.txt"
     if marker.is_file() and marker.read_text("utf-8").split() == wanted and venv_python(venv).is_file():
         say("tools: the private Python environment is ready (reused)")
@@ -674,6 +674,8 @@ def main() -> int:
     env = dict(os.environ)
     if args.no_start:
         env["SCRIPTORUM_SKIP_START_CHECK"] = "1"
+    if not (src / "scriptorum" / "core" / "releasecheck.py").is_file():
+        env["SCRIPTORUM_NO_RELEASE_CHECKS"] = "1"   # older than 0.8
     run([sys.executable, KIT / "common" / "smoke_test.py", folder, program], env=env)
 
     say("6/7 package")

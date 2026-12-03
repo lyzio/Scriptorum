@@ -31,7 +31,7 @@ Each download holds everything Scriptorum needs and works without an internet co
 Python 3.11 to 3.13 (not 3.14 or newer) on Linux, macOS 12 or newer, or Windows 10 or newer.
 
 ```
-pip install "PySide6==6.8.3" "typst==0.15.0" "spylls==0.1.7" "cryptography==48.0.1"
+pip install "PySide6==6.8.3" "typst==0.15.0" "spylls==0.1.7" "cryptography==48.0.1" "keyring==25.7.0" "pypdf==7.2.0" "truststore==0.10.4" pytest
 ```
 ```
 python -m scriptorum
@@ -53,6 +53,8 @@ Please open an [issue](https://github.com/lyzio/Scriptorum/issues) with what you
 | Typst 0.15.0 | Typesetting | Apache 2.0 |
 | spylls 0.1.7 with Hunspell dictionaries | Spell check in Swedish and English | MPL 2.0; LGPL 3 (Swedish), MIT and BSD (English) |
 | cryptography 48.0.1 | Checks the signatures on updates | Apache 2.0 or BSD |
+| pypdf 7.2.0 | Checks the exported PDF's fonts and puts booklets together | BSD |
+| truststore 0.10.4 | Lets the update check use the computer's certificates | MIT |
 | Cytoscape.js 3.34.0 | The relationship chart | MIT |
 | Phosphor Icons 2.1.1 | Toolbar icons | MIT |
 | fletcher, CeTZ, oxifmt | The printed relationship chart, inside the themes | MIT, LGPL 3, MIT-0 |

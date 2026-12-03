@@ -34,7 +34,7 @@ datas += collect_data_files("spylls")
 # update pack was made for (F22), so cryptography's metadata goes in too.
 # keyring (F25.18, 0.7.4) finds the computer's keychain through its package
 # metadata (entry points), so its metadata goes in too.
-for dist in ("typst", "spylls", "PySide6", "shiboken6", "cryptography", "keyring"):
+for dist in ("typst", "spylls", "PySide6", "shiboken6", "cryptography", "pypdf", "truststore", "keyring"):
     try:
         datas += copy_metadata(dist)
     except Exception:  # an app version before 0.6.7 does not use cryptography
@@ -54,6 +54,9 @@ try:  # F25.18 (0.7.4): every keychain backend; keyring picks the one this compu
     hiddenimports += collect_submodules("keyring.backends")
 except ImportError:
     pass
+# F7.5, F7.6: preflight and the booklet need pypdf; F21, F22: the network gate
+# needs truststore. Both are imported only when used.
+hiddenimports += collect_submodules("pypdf") + collect_submodules("truststore")
 hiddenimports = [name for name in hiddenimports if ".tests" not in name]
 
 binaries = []
@@ -67,7 +70,7 @@ if PLATFORM == "linux":
             if candidate.is_file() and not any(Path(b[0]).name == name for b in binaries):
                 binaries.append((str(candidate), "."))
 
-excludes = ["tkinter", "_tkinter", "pytest", "_pytest", "pypdf", "tests", "IPython", "matplotlib", "numpy"]
+excludes = ["tkinter", "_tkinter", "pytest", "_pytest", "tests", "IPython", "matplotlib", "numpy"]
 
 a = Analysis(
     [str(SRC / "scriptorum" / "__main__.py")],

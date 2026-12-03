@@ -27,6 +27,8 @@
   "build.element": "{element}: {field} is not right.",
   "build.typst": "{message}",
   "export.failed": "The PDF could not be written: {message}",
+  "export.unexpected": "No file was written. Scriptorum could not make the PDF: {reason}\n\nThe details are in a crash log: {log}",
+  "export.unexpectedNoLog": "No file was written. Scriptorum could not make the PDF: {reason}",
   "save.failed": "The adventure could not be saved: {message}",
   "build.badDice": "{element}: the dice are written in a way this game system does not use.",
   "build.outOfRange": "{element}: “{field}” is outside the allowed range.",
